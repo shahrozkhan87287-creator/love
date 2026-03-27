@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Love in Every Language</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #ffd6e7, #e6d9ff, #d8f3ff);
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.25), transparent 20%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,0.2), transparent 18%),
+        radial-gradient(circle at 50% 80%, rgba(255,255,255,0.18), transparent 22%);
+      animation: drift 12s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes drift {
+      from { transform: scale(1) translateY(0px); }
+      to { transform: scale(1.08) translateY(-12px); }
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      font-size: 24px;
+      opacity: 0.75;
+      animation: floatUp linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.85; }
+      to {
+        transform: translateY(-120vh) scale(1.2) rotate(18deg);
+        opacity: 0;
+      }
+    }
+
+    .screen {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 760px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 28px;
+      box-shadow: 0 20px 60px rgba(120, 60, 140, 0.25);
+      padding: 32px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.08;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+
+    p {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.95);
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      margin-bottom: 24px;
+      opacity: 0.95;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    input {
+      flex: 1 1 300px;
+      max-width: 420px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    button {
+      padding: 16px 22px;
+      border: none;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #7a2d8f;
+      background: #fff;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.16);
+    }
+
+    .hidden { display: none; }
+
+    .love-text {
+      margin-top: 18px;
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: bold;
+      line-height: 1.2;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      animation: popIn 0.8s ease;
+    }
+
+    .language-tag {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 16px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .refresh-note {
+      margin-top: 20px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fff7ff;
+    }
+
+    .small-note {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.7) translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .sparkle {
+      font-size: 1.2em;
+      display: inline-block;
+      animation: twinkle 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { transform: scale(1) rotate(-8deg); }
+      to { transform: scale(1.2) rotate(8deg); }
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 24px 18px; }
+      button, input { width: 100%; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <section class="screen" id="startScreen">
+    <div class="card">
+      <h1><span class="sparkle">✨</span> Type Your Name <span class="sparkle">💖</span></h1>
+      <p class="subtitle">Enter a name, then enjoy a pretty surprise.</p>
+      <div class="input-row">
+        <input id="nameInput" type="text" placeholder="Type your name here..." maxlength="40" />
+        <button id="showBtn">Show Love</button>
+      </div>
+      <p class="small-note">After that, refresh the page to see “I love you” in a different language every time.</p>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="loveScreen">
+    <div class="card">
+      <h1>For You <span class="sparkle">🌸</span></h1>
+      <div class="love-text" id="loveText"></div>
+      <div class="language-tag" id="languageTag"></div>
+      <p class="refresh-note">Refresh the page for another language 💫</p>
+      <p class="small-note">Type a new name anytime below.</p>
+      <div class="input-row">
+        <input id="nameInputAgain" type="text" placeholder="Enter another name..." maxlength="40" />
+        <button id="againBtn">Show Again</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const phrases = [
+      { lang: 'English', text: 'I love you' },
+      { lang: 'Urdu', text: 'Main tumse mohabbat karta hoon' },
+      { lang: 'French', text: 'Je t\'aime' },
+      { lang: 'Spanish', text: 'Te amo' },
+      { lang: 'Italian', text: 'Ti amo' },
+      { lang: 'German', text: 'Ich liebe dich' },
+      { lang: 'Turkish', text: 'Seni seviyorum' },
+      { lang: 'Arabic', text: 'Ana uhibbuka' },
+      { lang: 'Hindi', text: 'Main tumse pyaar karta hoon' },
+      { lang: 'Portuguese', text: 'Eu te amo' },
+      { lang: 'Korean', text: 'Saranghae' },
+      { lang: 'Japanese', text: 'Aishiteru' }
+    ];
+
+    const startScreen = document.getElementById('startScreen');
+    const loveScreen = document.getElementById('loveScreen');
+    const nameInput = document.getElementById('nameInput');
+    const nameInputAgain = document.getElementById('nameInputAgain');
+    const showBtn = document.getElementById('showBtn');
+    const againBtn = document.getElementById('againBtn');
+    const loveText = document.getElementById('loveText');
+    const languageTag = document.getElementById('languageTag');
+
+    function pickPhrase() {
+      const index = Math.floor(Math.random() * phrases.length);
+      return phrases[index];
+    }
+
+    function sanitizeName(name) {
+      return name.trim().replace(/\s+/g, ' ');
+    }
+
+    function createHearts(count = 18) {
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.textContent = ['💖', '💕', '💗', '💘', '🌸', '✨'][Math.floor(Math.random() * 6)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = 4 + Math.random() * 5 + 's';
+        heart.style.animationDelay = Math.random() * 1.5 + 's';
+        heart.style.fontSize = 18 + Math.random() * 22 + 'px';
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 9500);
+      }
+    }
+
+    function showLove(name) {
+      const cleanName = sanitizeName(name);
+      if (!cleanName) {
+        alert('Please type a name first 💕');
+        return;
+      }
+
+      const phrase = pickPhrase();
+      loveText.textContent = `${phrase.text}, ${cleanName}!`;
+      languageTag.textContent = `Language: ${phrase.lang}`;
+      startScreen.classList.add('hidden');
+      loveScreen.classList.remove('hidden');
+      nameInputAgain.value = cleanName;
+      localStorage.setItem('loveName', cleanName);
+      createHearts(22);
+    }
+
+    showBtn.addEventListener('click', () => showLove(nameInput.value));
+    againBtn.addEventListener('click', () => showLove(nameInputAgain.value));
+
+    nameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') showLove(nameInput.value);
+    });
+
+    nameInputAgain.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') showLove(nameInputAgain.value);
+    });
+
+    const savedName = localStorage.getItem('loveName');
+    if (savedName) {
+      showLove(savedName);
+    }
+  </script>
+</body>
+</html>
